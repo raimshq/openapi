@@ -13008,7 +13008,7 @@
       "tags":
         - "Saques"
       "summary": "Recuperar um destino de saque"
-      "description": "Consulte um destino Pix próprio pelo identificador recebido na listagem. A resposta apresenta a chave mascarada e informa se ela é o padrão atual. Use chave de API ou autorização OAuth de Produção."
+      "description": "Consulte uma chave Pix elegível para o CNPJ da empresa pelo identificador recebido na listagem. A resposta apresenta a chave mascarada e informa se ela é o destino padrão. Use chave de API ou autorização OAuth de Produção."
   "/v1/withdrawal_destinations":
     "get":
       "operationId": "ListWithdrawalDestinations"
@@ -13158,7 +13158,7 @@
       "tags":
         - "Saques"
       "summary": "Listar destinos de saque"
-      "description": "Consulte os destinos Pix próprios verificados e identifique o padrão antes de solicitar um saque. A consulta exige acesso autorizado em Produção."
+      "description": "Consulte as chaves Pix elegíveis para o CNPJ da própria empresa e identifique o destino padrão antes de solicitar um saque. A consulta exige acesso autorizado em Produção."
   "/v1/withdrawals/limits":
     "get":
       "operationId": "GetWithdrawalLimits"
@@ -13277,7 +13277,6 @@
                     "net_amount_cents": 24900
                     "status": "COMPLETED"
                     "failure_reason": null
-                    "bank_account": null
                     "pix_destination":
                       "key_type": "CNPJ"
                       "key_masked": "**.***.***/0001-**"
@@ -13287,6 +13286,7 @@
                     "completed_at": 1791979260
                     "failed_at": null
                     "canceled_at": null
+                    "bank_account": null
                 "failed":
                   "summary": "Solicitação repetida com falha confirmada"
                   "value":
@@ -13298,7 +13298,6 @@
                     "failure_reason":
                       "code": "BANK_TIMEOUT"
                       "message": "The transfer did not complete within the expected time. Check your withdrawal history and contact Raims support before making another request."
-                    "bank_account": null
                     "pix_destination":
                       "key_type": "CNPJ"
                       "key_masked": "**.***.***/0001-**"
@@ -13308,6 +13307,7 @@
                     "completed_at": null
                     "failed_at": 1791979260
                     "canceled_at": null
+                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -13340,7 +13340,6 @@
                     "net_amount_cents": 24900
                     "status": "PENDING"
                     "failure_reason": null
-                    "bank_account": null
                     "pix_destination":
                       "key_type": "CNPJ"
                       "key_masked": "**.***.***/0001-**"
@@ -13350,6 +13349,7 @@
                     "completed_at": null
                     "failed_at": null
                     "canceled_at": null
+                    "bank_account": null
                 "processing":
                   "summary": "Saque em processamento"
                   "value":
@@ -13359,7 +13359,6 @@
                     "net_amount_cents": 24900
                     "status": "PROCESSING"
                     "failure_reason": null
-                    "bank_account": null
                     "pix_destination":
                       "key_type": "CNPJ"
                       "key_masked": "**.***.***/0001-**"
@@ -13369,6 +13368,7 @@
                     "completed_at": null
                     "failed_at": null
                     "canceled_at": null
+                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -13538,7 +13538,7 @@
       "tags":
         - "Saques"
       "summary": "Solicitar saque"
-      "description": "Solicite um saque Pix para a chave padrão da própria empresa cadastrada no Dashboard. O valor solicitado inclui a tarifa. Para exigir o destino padrão que você conferiu, informe expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente."
+      "description": "Solicite um saque para a chave Pix padrão cadastrada no Dashboard. A chave deve ser do tipo CNPJ e corresponder ao CNPJ da própria empresa. O valor solicitado inclui a tarifa. Para vincular o pedido ao destino padrão que você conferiu, envie expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente."
     "get":
       "operationId": "ListWithdrawals"
       "x-raims-api-key-permission":
@@ -13643,7 +13643,6 @@
                         "net_amount_cents": 9900
                         "status": "COMPLETED"
                         "failure_reason": null
-                        "bank_account": null
                         "pix_destination":
                           "key_type": "CNPJ"
                           "key_masked": "**.***.***/0001-**"
@@ -13653,6 +13652,7 @@
                         "completed_at": 1791878460
                         "failed_at": null
                         "canceled_at": null
+                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13672,12 +13672,12 @@
                         "failure_reason":
                           "code": "BANK_TIMEOUT"
                           "message": "The transfer did not complete within the expected time. Check your withdrawal history and contact Raims support before making another request."
-                        "bank_account": null
                         "pix_destination": null
                         "requested_at": 1791979200
                         "completed_at": null
                         "failed_at": 1791979320
                         "canceled_at": null
+                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13697,12 +13697,12 @@
                         "failure_reason":
                           "code": "WITHDRAWAL_FAILURE_REASON_UNAVAILABLE"
                           "message": "No confirmed failure reason is available for this withdrawal. Check your withdrawal history and contact Raims support if needed."
-                        "bank_account": null
                         "pix_destination": null
                         "requested_at": 1791979200
                         "completed_at": null
                         "failed_at": 1791979320
                         "canceled_at": null
+                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13795,7 +13795,6 @@
                     "net_amount_cents": 9900
                     "status": "COMPLETED"
                     "failure_reason": null
-                    "bank_account": null
                     "pix_destination":
                       "key_type": "CNPJ"
                       "key_masked": "**.***.***/0001-**"
@@ -13805,6 +13804,7 @@
                     "completed_at": 1791878460
                     "failed_at": null
                     "canceled_at": null
+                    "bank_account": null
                 "failed":
                   "summary": "Saque com falha confirmada"
                   "value":
@@ -13816,12 +13816,12 @@
                     "failure_reason":
                       "code": "BANK_TIMEOUT"
                       "message": "The transfer did not complete within the expected time. Check your withdrawal history and contact Raims support before making another request."
-                    "bank_account": null
                     "pix_destination": null
                     "requested_at": 1791979200
                     "completed_at": null
                     "failed_at": 1791979320
                     "canceled_at": null
+                    "bank_account": null
                 "unknown_failure":
                   "summary": "Saque sem motivo detalhado de falha"
                   "value":
@@ -13833,12 +13833,12 @@
                     "failure_reason":
                       "code": "WITHDRAWAL_FAILURE_REASON_UNAVAILABLE"
                       "message": "No confirmed failure reason is available for this withdrawal. Check your withdrawal history and contact Raims support if needed."
-                    "bank_account": null
                     "pix_destination": null
                     "requested_at": 1791979200
                     "completed_at": null
                     "failed_at": 1791979320
                     "canceled_at": null
+                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -16302,16 +16302,32 @@
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "example": "https://loja.example.com/pagamento/concluido"
           "description": "URL HTTPS do seu site para retorno após a confirmação do pagamento. O redirecionamento não comprova o pagamento; consulte a cobrança para confirmá-lo. Não aceita credenciais no endereço, IP literal, localhost ou domínio Raims. Quando preenchida, gera checkout_url mesmo com send_email false. Se omitida, vazia ou null, o retorno não é definido."
         "cancel_redirect_url":
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "example": "https://loja.example.com/carrinho"
           "description": "URL HTTPS do seu site para o pagador voltar pelo checkout. Voltar não cancela a cobrança, o Pix ou o boleto. Não aceita credenciais no endereço, IP literal, localhost ou domínio Raims. Quando preenchida, gera checkout_url mesmo com send_email false. Se omitida, vazia ou null, o retorno não é definido."
         "payment_method_types":
@@ -16360,6 +16376,16 @@
           "example":
             "pedido": "12345"
             "filial": "matriz"
+      "not":
+        "required":
+          - "payment_method_types"
+          - "payment_method"
+        "properties":
+          "payment_method_types":
+            "type": "array"
+          "payment_method":
+            "not":
+              "const": 0
     "ChargeCreated":
       "type": "object"
       "required":
@@ -17907,16 +17933,32 @@
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente."
           "example": "https://loja.example.com/pagamento/concluido"
         "cancel_redirect_url":
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente."
           "example": "https://loja.example.com/carrinho"
         "payment_method_types":
@@ -18131,15 +18173,31 @@
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente. Para removê-la, use clear_success_redirect_url com true, sem informar uma URL preenchida."
         "cancel_redirect_url":
           "type":
             - "string"
             - "null"
-          "maxLength": 2048
-          "format": "uri"
+          "anyOf":
+            -
+              "type": "null"
+            -
+              "type": "string"
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            -
+              "type": "string"
+              "format": "uri"
+              "maxLength": 2048
           "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente. Para removê-la, use clear_cancel_redirect_url com true, sem informar uma URL preenchida."
           "example": "https://loja.example.com/carrinho"
         "clear_success_redirect_url":
@@ -18168,6 +18226,32 @@
           "maxItems": 2
           "uniqueItems": true
           "description": "Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança."
+      "not":
+        "anyOf":
+          -
+            "required":
+              - "success_redirect_url"
+              - "clear_success_redirect_url"
+            "properties":
+              "success_redirect_url":
+                "type": "string"
+                "not":
+                  "type": "string"
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+              "clear_success_redirect_url":
+                "const": true
+          -
+            "required":
+              - "cancel_redirect_url"
+              - "clear_cancel_redirect_url"
+            "properties":
+              "cancel_redirect_url":
+                "type": "string"
+                "not":
+                  "type": "string"
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+              "clear_cancel_redirect_url":
+                "const": true
     "ChargeScenarioRequest":
       "type": "object"
       "additionalProperties": false
@@ -19411,6 +19495,7 @@
           "type": "boolean"
           "description": "Use true para permitir envios ou false para desativar o destino."
           "example": true
+      "minProperties": 1
       "description": "Campos do webhook a alterar. Omita os campos que deseja manter."
     "RotateWebhookSecretRequest":
       "type": "object"
@@ -19491,10 +19576,7 @@
           "type": "string"
           "enum":
             - "CNPJ"
-            - "EVP"
-            - "PHONE"
-            - "EMAIL"
-          "description": "Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL)."
+          "description": "Tipo da chave Pix elegível. A consulta retorna CNPJ."
         "key_masked":
           "type": "string"
           "description": "Chave Pix parcialmente ocultada. A consulta não retorna o valor completo."
@@ -19563,7 +19645,7 @@
           "description": "Saldo disponível para retirada, em centavos de real. A solicitação também precisa respeitar os limites e a tarifa aplicáveis."
         "destination_configured":
           "type": "boolean"
-          "description": "Indica se há destino Pix próprio cadastrado para o saque. No Sandbox, retorna false."
+          "description": "Indica se a chave Pix padrão corresponde ao CNPJ cadastrado da empresa. No Sandbox, retorna false."
         "limits":
           "anyOf":
             -
@@ -19604,12 +19686,12 @@
         - "net_amount_cents"
         - "status"
         - "failure_reason"
-        - "bank_account"
         - "pix_destination"
         - "requested_at"
         - "completed_at"
         - "failed_at"
         - "canceled_at"
+        - "bank_account"
       "properties":
         "id":
           "type": "string"
@@ -19647,13 +19729,6 @@
             -
               "type": "null"
           "description": "Motivo conhecido da falha, ou null quando o saque não está em FAILED. Um motivo indisponível não deve ser interpretado como autorização para repetir o saque."
-        "bank_account":
-          "anyOf":
-            -
-              "$ref": "#/components/schemas/WithdrawalBankAccount"
-            -
-              "type": "null"
-          "description": "Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente."
         "pix_destination":
           "anyOf":
             -
@@ -19691,6 +19766,14 @@
           "minimum": 0
           "maximum": 253402300799
           "description": "Instante do cancelamento, em segundos Unix UTC, ou null quando não houve cancelamento."
+        "bank_account":
+          "anyOf":
+            -
+              "$ref": "#/components/schemas/WithdrawalBankAccount"
+            -
+              "type": "null"
+          "deprecated": true
+          "description": "Campo descontinuado. Sempre retorna null. Consulte pix_destination para obter o destino Pix."
     "WithdrawalListResponse":
       "type": "object"
       "additionalProperties": false
@@ -20784,6 +20867,29 @@
         "message":
           "type": "string"
           "description": "Explicação da falha em inglês. O texto ajuda no diagnóstico; a integração deve usar code."
+    "WithdrawalPixDestination":
+      "type": "object"
+      "additionalProperties": false
+      "required":
+        - "key_type"
+        - "key_masked"
+        - "holder_name"
+        - "bank_ispb"
+      "properties":
+        "key_type":
+          "type": "string"
+          "enum":
+            - "CNPJ"
+          "description": "Tipo da chave usada no saque. O valor é CNPJ."
+        "key_masked":
+          "type": "string"
+          "description": "Chave Pix parcialmente oculta."
+        "holder_name":
+          "type": "string"
+          "description": "Nome do titular do destino registrado no saque."
+        "bank_ispb":
+          "type": "string"
+          "description": "ISPB da instituição de destino."
     "WithdrawalBankAccount":
       "type": "object"
       "additionalProperties": false
@@ -20805,32 +20911,6 @@
             - "string"
             - "null"
           "description": "Número parcialmente oculto da conta de destino, com dígito quando informado, ou null."
-    "WithdrawalPixDestination":
-      "type": "object"
-      "additionalProperties": false
-      "required":
-        - "key_type"
-        - "key_masked"
-        - "holder_name"
-        - "bank_ispb"
-      "properties":
-        "key_type":
-          "type": "string"
-          "enum":
-            - "CNPJ"
-            - "EVP"
-            - "PHONE"
-            - "EMAIL"
-          "description": "Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL."
-        "key_masked":
-          "type": "string"
-          "description": "Chave Pix parcialmente oculta."
-        "holder_name":
-          "type": "string"
-          "description": "Nome do titular do destino registrado no saque."
-        "bank_ispb":
-          "type": "string"
-          "description": "ISPB da instituição de destino."
     "WithdrawalListPage":
       "type": "object"
       "additionalProperties": false
