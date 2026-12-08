@@ -430,82 +430,6 @@
         }
       }
     },
-    "pix.available": {
-      "post": {
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PixAvailableWebhookEvent"
-              }
-            }
-          }
-        },
-        "responses": {
-          "2XX": {
-            "description": "Evento recebido."
-          }
-        }
-      }
-    },
-    "pix.issuance_failed": {
-      "post": {
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PixIssuanceFailedWebhookEvent"
-              }
-            }
-          }
-        },
-        "responses": {
-          "2XX": {
-            "description": "Evento recebido."
-          }
-        }
-      }
-    },
-    "boleto.available": {
-      "post": {
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BoletoAvailableWebhookEvent"
-              }
-            }
-          }
-        },
-        "responses": {
-          "2XX": {
-            "description": "Evento recebido."
-          }
-        }
-      }
-    },
-    "boleto.issuance_failed": {
-      "post": {
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BoletoIssuanceFailedWebhookEvent"
-              }
-            }
-          }
-        },
-        "responses": {
-          "2XX": {
-            "description": "Evento recebido."
-          }
-        }
-      }
-    },
     "boleto.compensated": {
       "post": {
         "requestBody": {
@@ -15159,6 +15083,48 @@
             "schema": {
               "type": "string",
               "maxLength": 100,
+              "enum": [
+                "charge.created",
+                "charge.updated",
+                "charge.paid",
+                "charge.expired",
+                "charge.canceled",
+                "charge.failed",
+                "refund.requested",
+                "refund.completed",
+                "refund.failed",
+                "webhook.test",
+                "withdrawal.requested",
+                "withdrawal.completed",
+                "withdrawal.failed",
+                "dispute.opened",
+                "dispute.updated",
+                "dispute.closed",
+                "dispute.funds_debited",
+                "balance.hold.created",
+                "balance.hold.released",
+                "statement.created",
+                "ted.received",
+                "pix_refund.received",
+                "boleto.compensated",
+                "payment_link.created",
+                "payment_link.updated",
+                "refund.accepted",
+                "account.restored",
+                "customer.created",
+                "customer.updated",
+                "customer.deleted",
+                "withdrawal.accepted",
+                "charge.fully_refunded",
+                "charge.partially_refunded",
+                "withdrawal.destination_changed",
+                "boleto.overpayment_received",
+                "refund.reconciliation_required",
+                "boleto.partial_settlement_detected",
+                "withdrawal.automatic_settings_changed",
+                "charge.payment_instructions_available",
+                "charge.payment_instructions_failed"
+              ],
               "example": "charge.paid"
             },
             "description": "Filtra pelo código do evento recebido pelo webhook."
@@ -16368,6 +16334,48 @@
             "schema": {
               "type": "string",
               "maxLength": 100,
+              "enum": [
+                "charge.created",
+                "charge.updated",
+                "charge.paid",
+                "charge.expired",
+                "charge.canceled",
+                "charge.failed",
+                "refund.requested",
+                "refund.completed",
+                "refund.failed",
+                "webhook.test",
+                "withdrawal.requested",
+                "withdrawal.completed",
+                "withdrawal.failed",
+                "dispute.opened",
+                "dispute.updated",
+                "dispute.closed",
+                "dispute.funds_debited",
+                "balance.hold.created",
+                "balance.hold.released",
+                "statement.created",
+                "ted.received",
+                "pix_refund.received",
+                "boleto.compensated",
+                "payment_link.created",
+                "payment_link.updated",
+                "refund.accepted",
+                "account.restored",
+                "customer.created",
+                "customer.updated",
+                "customer.deleted",
+                "withdrawal.accepted",
+                "charge.fully_refunded",
+                "charge.partially_refunded",
+                "withdrawal.destination_changed",
+                "boleto.overpayment_received",
+                "refund.reconciliation_required",
+                "boleto.partial_settlement_detected",
+                "withdrawal.automatic_settings_changed",
+                "charge.payment_instructions_available",
+                "charge.payment_instructions_failed"
+              ],
               "example": "charge.paid"
             },
             "description": "Filtra pelo nome do evento, como charge.paid."
@@ -21582,234 +21590,6 @@
               "id": {
                 "type": "string",
                 "pattern": "^st_[A-Za-z0-9]+$"
-              },
-              "payment_method": {
-                "type": "string",
-                "enum": [
-                  "pix",
-                  "boleto",
-                  "credit_card",
-                  "debit"
-                ]
-              }
-            },
-            "required": [
-              "object",
-              "id"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "created_at",
-          "environment",
-          "data"
-        ]
-      },
-      "PixAvailableWebhookEvent": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "type": {
-            "type": "string",
-            "const": "pix.available"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "sandbox",
-              "production"
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "object": {
-                "type": "string",
-                "const": "charge"
-              },
-              "id": {
-                "type": "string",
-                "pattern": "^ch_[A-Za-z0-9]+$"
-              },
-              "payment_method": {
-                "type": "string",
-                "enum": [
-                  "pix",
-                  "boleto",
-                  "credit_card",
-                  "debit"
-                ]
-              }
-            },
-            "required": [
-              "object",
-              "id"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "created_at",
-          "environment",
-          "data"
-        ]
-      },
-      "PixIssuanceFailedWebhookEvent": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "type": {
-            "type": "string",
-            "const": "pix.issuance_failed"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "sandbox",
-              "production"
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "object": {
-                "type": "string",
-                "const": "charge"
-              },
-              "id": {
-                "type": "string",
-                "pattern": "^ch_[A-Za-z0-9]+$"
-              },
-              "payment_method": {
-                "type": "string",
-                "enum": [
-                  "pix",
-                  "boleto",
-                  "credit_card",
-                  "debit"
-                ]
-              }
-            },
-            "required": [
-              "object",
-              "id"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "created_at",
-          "environment",
-          "data"
-        ]
-      },
-      "BoletoAvailableWebhookEvent": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "type": {
-            "type": "string",
-            "const": "boleto.available"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "sandbox",
-              "production"
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "object": {
-                "type": "string",
-                "const": "charge"
-              },
-              "id": {
-                "type": "string",
-                "pattern": "^ch_[A-Za-z0-9]+$"
-              },
-              "payment_method": {
-                "type": "string",
-                "enum": [
-                  "pix",
-                  "boleto",
-                  "credit_card",
-                  "debit"
-                ]
-              }
-            },
-            "required": [
-              "object",
-              "id"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "created_at",
-          "environment",
-          "data"
-        ]
-      },
-      "BoletoIssuanceFailedWebhookEvent": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "type": {
-            "type": "string",
-            "const": "boleto.issuance_failed"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "sandbox",
-              "production"
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "object": {
-                "type": "string",
-                "const": "charge"
-              },
-              "id": {
-                "type": "string",
-                "pattern": "^ch_[A-Za-z0-9]+$"
               },
               "payment_method": {
                 "type": "string",
@@ -27259,7 +27039,48 @@
           "events": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "charge.created",
+                "charge.paid",
+                "charge.canceled",
+                "charge.failed",
+                "refund.requested",
+                "refund.completed",
+                "refund.failed",
+                "charge.updated",
+                "charge.expired",
+                "withdrawal.requested",
+                "withdrawal.completed",
+                "withdrawal.failed",
+                "dispute.opened",
+                "dispute.updated",
+                "dispute.closed",
+                "dispute.funds_debited",
+                "balance.hold.created",
+                "balance.hold.released",
+                "statement.created",
+                "ted.received",
+                "pix_refund.received",
+                "charge.payment_instructions_available",
+                "charge.payment_instructions_failed",
+                "boleto.compensated",
+                "payment_link.created",
+                "payment_link.updated",
+                "refund.accepted",
+                "account.restored",
+                "customer.created",
+                "customer.updated",
+                "customer.deleted",
+                "withdrawal.accepted",
+                "charge.fully_refunded",
+                "charge.partially_refunded",
+                "withdrawal.destination_changed",
+                "boleto.overpayment_received",
+                "refund.reconciliation_required",
+                "boleto.partial_settlement_detected",
+                "withdrawal.automatic_settings_changed"
+              ]
             },
             "minItems": 1,
             "x-raims-webhook-event-environments": {
