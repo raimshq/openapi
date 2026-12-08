@@ -13286,7 +13286,6 @@
                     "completed_at": 1791979260
                     "failed_at": null
                     "canceled_at": null
-                    "bank_account": null
                 "failed":
                   "summary": "Solicitação repetida com falha confirmada"
                   "value":
@@ -13307,7 +13306,6 @@
                     "completed_at": null
                     "failed_at": 1791979260
                     "canceled_at": null
-                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -13349,7 +13347,6 @@
                     "completed_at": null
                     "failed_at": null
                     "canceled_at": null
-                    "bank_account": null
                 "processing":
                   "summary": "Saque em processamento"
                   "value":
@@ -13368,7 +13365,6 @@
                     "completed_at": null
                     "failed_at": null
                     "canceled_at": null
-                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -13652,7 +13648,6 @@
                         "completed_at": 1791878460
                         "failed_at": null
                         "canceled_at": null
-                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13677,7 +13672,6 @@
                         "completed_at": null
                         "failed_at": 1791979320
                         "canceled_at": null
-                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13702,7 +13696,6 @@
                         "completed_at": null
                         "failed_at": 1791979320
                         "canceled_at": null
-                        "bank_account": null
                     "page":
                       "page_size": 10
                       "has_next": false
@@ -13804,7 +13797,6 @@
                     "completed_at": 1791878460
                     "failed_at": null
                     "canceled_at": null
-                    "bank_account": null
                 "failed":
                   "summary": "Saque com falha confirmada"
                   "value":
@@ -13821,7 +13813,6 @@
                     "completed_at": null
                     "failed_at": 1791979320
                     "canceled_at": null
-                    "bank_account": null
                 "unknown_failure":
                   "summary": "Saque sem motivo detalhado de falha"
                   "value":
@@ -13838,7 +13829,6 @@
                     "completed_at": null
                     "failed_at": 1791979320
                     "canceled_at": null
-                    "bank_account": null
           "headers":
             "Request-Id":
               "$ref": "#/components/headers/RequestId"
@@ -19691,7 +19681,6 @@
         - "completed_at"
         - "failed_at"
         - "canceled_at"
-        - "bank_account"
       "properties":
         "id":
           "type": "string"
@@ -19766,14 +19755,6 @@
           "minimum": 0
           "maximum": 253402300799
           "description": "Instante do cancelamento, em segundos Unix UTC, ou null quando não houve cancelamento."
-        "bank_account":
-          "anyOf":
-            -
-              "$ref": "#/components/schemas/WithdrawalBankAccount"
-            -
-              "type": "null"
-          "deprecated": true
-          "description": "Campo descontinuado. Sempre retorna null. Consulte pix_destination para obter o destino Pix."
     "WithdrawalListResponse":
       "type": "object"
       "additionalProperties": false
@@ -20847,10 +20828,7 @@
         "code":
           "type": "string"
           "enum":
-            - "INVALID_BANK_ACCOUNT"
-            - "BANK_ACCOUNT_UNAVAILABLE"
-            - "BANK_UNSUPPORTED"
-            - "INVALID_ACCOUNT_TYPE"
+            - "INVALID_PIX_DESTINATION"
             - "INSUFFICIENT_BALANCE"
             - "BLOCKED_BALANCE"
             - "BELOW_MINIMUM_WITHDRAWAL"
@@ -20890,27 +20868,6 @@
         "bank_ispb":
           "type": "string"
           "description": "ISPB da instituição de destino."
-    "WithdrawalBankAccount":
-      "type": "object"
-      "additionalProperties": false
-      "required":
-        - "bank_code"
-        - "branch"
-        - "account_number_masked"
-      "properties":
-        "bank_code":
-          "type": "string"
-          "description": "Código do banco de destino registrado no saque."
-        "branch":
-          "type":
-            - "string"
-            - "null"
-          "description": "Agência registrada no saque, com dígito quando informado, ou null."
-        "account_number_masked":
-          "type":
-            - "string"
-            - "null"
-          "description": "Número parcialmente oculto da conta de destino, com dígito quando informado, ou null."
     "WithdrawalListPage":
       "type": "object"
       "additionalProperties": false

@@ -19213,8 +19213,7 @@
                       "requested_at": 1791979200,
                       "completed_at": 1791979260,
                       "failed_at": null,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   },
                   "failed": {
@@ -19238,8 +19237,7 @@
                       "requested_at": 1791979200,
                       "completed_at": null,
                       "failed_at": 1791979260,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   }
                 }
@@ -19296,8 +19294,7 @@
                       "requested_at": 1791979200,
                       "completed_at": null,
                       "failed_at": null,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   },
                   "processing": {
@@ -19318,8 +19315,7 @@
                       "requested_at": 1791979200,
                       "completed_at": null,
                       "failed_at": null,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   }
                 }
@@ -19723,8 +19719,7 @@
                           "requested_at": 1791878400,
                           "completed_at": 1791878460,
                           "failed_at": null,
-                          "canceled_at": null,
-                          "bank_account": null
+                          "canceled_at": null
                         }
                       ],
                       "page": {
@@ -19754,8 +19749,7 @@
                           "requested_at": 1791979200,
                           "completed_at": null,
                           "failed_at": 1791979320,
-                          "canceled_at": null,
-                          "bank_account": null
+                          "canceled_at": null
                         }
                       ],
                       "page": {
@@ -19785,8 +19779,7 @@
                           "requested_at": 1791979200,
                           "completed_at": null,
                           "failed_at": 1791979320,
-                          "canceled_at": null,
-                          "bank_account": null
+                          "canceled_at": null
                         }
                       ],
                       "page": {
@@ -19932,8 +19925,7 @@
                       "requested_at": 1791878400,
                       "completed_at": 1791878460,
                       "failed_at": null,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   },
                   "failed": {
@@ -19952,8 +19944,7 @@
                       "requested_at": 1791979200,
                       "completed_at": null,
                       "failed_at": 1791979320,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   },
                   "unknown_failure": {
@@ -19972,8 +19963,7 @@
                       "requested_at": 1791979200,
                       "completed_at": null,
                       "failed_at": 1791979320,
-                      "canceled_at": null,
-                      "bank_account": null
+                      "canceled_at": null
                     }
                   }
                 }
@@ -27668,8 +27658,7 @@
           "requested_at",
           "completed_at",
           "failed_at",
-          "canceled_at",
-          "bank_account"
+          "canceled_at"
         ],
         "properties": {
           "id": {
@@ -27765,18 +27754,6 @@
             "minimum": 0,
             "maximum": 253402300799,
             "description": "Instante do cancelamento, em segundos Unix UTC, ou null quando não houve cancelamento."
-          },
-          "bank_account": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/WithdrawalBankAccount"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "deprecated": true,
-            "description": "Campo descontinuado. Sempre retorna null. Consulte pix_destination para obter o destino Pix."
           }
         }
       },
@@ -29156,10 +29133,7 @@
           "code": {
             "type": "string",
             "enum": [
-              "INVALID_BANK_ACCOUNT",
-              "BANK_ACCOUNT_UNAVAILABLE",
-              "BANK_UNSUPPORTED",
-              "INVALID_ACCOUNT_TYPE",
+              "INVALID_PIX_DESTINATION",
               "INSUFFICIENT_BALANCE",
               "BLOCKED_BALANCE",
               "BELOW_MINIMUM_WITHDRAWAL",
@@ -29209,35 +29183,6 @@
           "bank_ispb": {
             "type": "string",
             "description": "ISPB da instituição de destino."
-          }
-        }
-      },
-      "WithdrawalBankAccount": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "bank_code",
-          "branch",
-          "account_number_masked"
-        ],
-        "properties": {
-          "bank_code": {
-            "type": "string",
-            "description": "Código do banco de destino registrado no saque."
-          },
-          "branch": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Agência registrada no saque, com dígito quando informado, ou null."
-          },
-          "account_number_masked": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Número parcialmente oculto da conta de destino, com dígito quando informado, ou null."
           }
         }
       },
