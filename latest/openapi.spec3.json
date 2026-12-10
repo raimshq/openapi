@@ -3195,7 +3195,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -4861,7 +4861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -5116,7 +5116,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -5453,7 +5453,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "sandbox_not_supported": {
@@ -5624,7 +5624,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "production_only": {
@@ -5852,7 +5852,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "production_only": {
@@ -10033,7 +10033,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "pending_recipient_restricted": {
@@ -12393,7 +12393,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -12640,7 +12640,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -12926,7 +12926,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -13209,7 +13209,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -13679,7 +13679,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -13937,7 +13937,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -14266,7 +14266,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "example": {
                   "error": {
@@ -18780,7 +18780,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "sandbox_not_supported": {
@@ -19022,7 +19022,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "sandbox_not_supported": {
@@ -19425,7 +19425,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "production_only": {
@@ -20187,7 +20187,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ForbiddenErrorResponse"
                 },
                 "examples": {
                   "production_only": {
@@ -25936,6 +25936,19 @@
         },
         "additionalProperties": false
       },
+      "ForbiddenErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ForbiddenError",
+            "description": "Código e explicação do erro retornado pela API."
+          }
+        }
+      },
       "CreateCustomerRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -30556,6 +30569,39 @@
           }
         }
       },
+      "ForbiddenError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "missing_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Códigos das permissões que faltam na chave de API para usar o endpoint. Confira quais permissões conceder em Integração / Chaves de API no Dashboard."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "description": "Código estável do erro."
+          },
+          "message": {
+            "type": "string",
+            "description": "Explicação do erro em inglês. Em validações, resume a categoria; os detalhes identificam as correções. Use os códigos para tratar a resposta."
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            },
+            "description": "Falhas em campos recebidos ou referências enviadas no corpo, com campo, código e explicação. Omitido em erros gerais e quando não há correção de campo a indicar."
+          }
+        }
+      },
       "CustomerListPage": {
         "type": "object",
         "additionalProperties": false,
@@ -31802,11 +31848,23 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
+              "$ref": "#/components/schemas/ForbiddenErrorResponse"
             },
             "examples": {
               "api_key_permission_denied": {
                 "summary": "Permissão ausente na chave",
+                "value": {
+                  "error": {
+                    "code": "API_KEY_PERMISSION_DENIED",
+                    "message": "Enable the 'charges_create' permission for this API key in the Dashboard.",
+                    "missing_permissions": [
+                      "charges_create"
+                    ]
+                  }
+                }
+              },
+              "api_key_access_restricted": {
+                "summary": "Acesso restrito para a chave",
                 "value": {
                   "error": {
                     "code": "API_KEY_PERMISSION_DENIED",
