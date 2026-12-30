@@ -2,17 +2,17 @@
   "schema_version": 1,
   "openapi_version": "3.1.0",
   "api_version": "1.0.0",
-  "api_revision": "be2e186d4ceff42e8bd45e60f170796e33348cb8",
-  "api_deployment": "20261229160725/2",
-  "operations": 78,
+  "api_revision": "fc35be0f0b425006e1eae41da622264d334302b0",
+  "api_deployment": "20261229193323/1",
+  "operations": 79,
   "files": {
     "openapi.spec3.json": {
-      "sha256": "b817c33774059668359a94e33c5dfd3a0ba2fd57d475001eb51e2d6ebe32227f",
-      "bytes": 1190235
+      "sha256": "e51a593d096ae1c950fd99d5902858913f8115502cd1b99150f8c0271e55d000",
+      "bytes": 1195075
     },
     "openapi.spec3.yaml": {
-      "sha256": "151c9fec87aa4e3793ffcede998f41ccb3c714fa71d1ad2991f18cea63d479c2",
-      "bytes": 975173
+      "sha256": "e2390c6c9a5f7a96071630d3adf01f9c7bab3b2f0b058ada434796d1c0b1d5f5",
+      "bytes": 979039
     }
   }
 }
